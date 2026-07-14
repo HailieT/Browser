@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hailie Net</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Theme toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+
+  <!-- Sidebar toggle -->
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3>Tools</h3>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">&times;</button>
+    </div>
+    <div class="sidebar-tabs">
+      <button class="sidebar-tab active" data-tab="bookmarks">Bookmarks</button>
+      <button class="sidebar-tab" data-tab="notes">Notes</button>
+    </div>
+    <div class="sidebar-content" id="sidebarContent">
+      <div class="tab-panel active" id="bookmarksPanel">
+        <div class="bookmarks-list" id="bookmarksList"></div>
+      </div>
+      <div class="tab-panel" id="notesPanel">
+        <textarea class="notes-area" id="notesArea" placeholder="Jot something down..."></textarea>
+      </div>
+    </div>
+  </aside>
+
+  <div class="container" id="container">
+    <!-- Landing view -->
+    <div class="view landing-view active" id="landingView">
+      <header class="header">
+        <img src="images/hailietucker.png" alt="Profile" class="header-avatar">
+        <h1 class="logo">
+          <span class="logo-bracket">[</span> hailie <span class="logo-dot">.</span> net <span class="logo-bracket">]</span>
+        </h1>
+        <p class="greeting" id="greeting"></p>
+      </header>
+
+      <!-- Clock & Date -->
+      <div class="clock-section">
+        <div class="clock" id="clock"></div>
+        <div class="date-display" id="dateDisplay"></div>
+      </div>
+
+      <!-- Weather -->
+      <div class="weather-widget" id="weatherWidget">
+        <span class="weather-loading">fetching weather...</span>
+      </div>
+
+      <form class="search-form" id="searchFormLanding">
+        <div class="search-input-wrapper">
+          <span class="search-prompt">&gt;</span>
+          <input type="text" id="searchInputLanding" class="search-input" placeholder="search the web..." autocomplete="off" autofocus>
+          <button type="submit" class="search-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+        </div>
+        <div class="suggestions" id="suggestionsLanding"></div>
+      </form>
+
+      <!-- Engine selector -->
+      <div class="engine-selector" id="engineSelector">
+        <button class="engine-btn active" data-engine="all" title="All Engines">All</button>
+        <button class="engine-btn" data-engine="duckduckgo" title="DuckDuckGo">DDG</button>
+        <button class="engine-btn" data-engine="google" title="Google">Google</button>
+        <button class="engine-btn" data-engine="bing" title="Bing">Bing</button>
+      </div>
+
+      <!-- Category tabs -->
+      <div class="category-tabs" id="categoryTabs">
+        <button class="category-tab active" data-category="general">Web</button>
+        <button class="category-tab" data-category="images">Images</button>
+        <button class="category-tab" data-category="videos">Videos</button>
+        <button class="category-tab" data-category="news">News</button>
+      </div>
+
+      <!-- Search options row -->
+      <div class="search-options">
+        <div class="option-group">
+          <label class="option-label">Safe Search</label>
+          <button class="safe-search-toggle" id="safeSearchToggle">Off</button>
+        </div>
+        <div class="option-group">
+          <label class="option-label">Time</label>
+          <select class="date-filter" id="dateFilter">
+            <option value="">Any time</option>
+            <option value="day">Past 24h</option>
+            <option value="week">Past week</option>
+            <option value="month">Past month</option>
+            <option value="year">Past year</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Daily widgets -->
+      <div class="daily-widgets">
+        <div class="daily-card" id="dailyQuote">
+          <div class="daily-card-icon">"</div>
+          <div class="daily-card-content">
+            <div class="daily-card-label">Daily Quote</div>
+            <div class="daily-card-text" id="quoteText"></div>
+            <div class="daily-card-attr" id="quoteAuthor"></div>
+          </div>
+        </div>
+        <div class="daily-card" id="dailyWord">
+          <div class="daily-card-icon">A</div>
+          <div class="daily-card-content">
+            <div class="daily-card-label">Word of the Day</div>
+            <div class="daily-card-text" id="wordText"></div>
+            <div class="daily-card-attr" id="wordDef"></div>
+          </div>
+        </div>
+        <div class="daily-card" id="dailyRiddle">
+          <div class="daily-card-icon">?</div>
+          <div class="daily-card-content">
+            <div class="daily-card-label">Daily Riddle</div>
+            <div class="daily-card-text" id="riddleText"></div>
+            <button class="riddle-reveal" id="riddleReveal">reveal answer</button>
+            <div class="daily-card-attr hidden" id="riddleAnswer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="quick-links-section">
+        <h3 class="section-title">Quick Links</h3>
+        <div class="quick-links" id="quickLinks"></div>
+        <button class="add-quick-link" id="addQuickLink">+ add link</button>
+      </div>
+
+      <!-- Search history -->
+      <div class="history-section" id="historySection">
+        <h3 class="section-title">Recent Searches</h3>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </div>
+
+    <!-- Results view -->
+    <div class="view results-view" id="resultsView">
+      <header class="header compact">
+        <div class="results-header-row">
+          <div class="results-brand" id="backToHome">
+            <img src="images/hailietucker.png" alt="Profile" class="header-avatar small">
+            <span class="logo small">
+              <span class="logo-bracket">[</span> hailie <span class="logo-dot">.</span> net <span class="logo-bracket">]</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <form class="search-form" id="searchFormResults">
+        <div class="search-input-wrapper">
+          <span class="search-prompt">&gt;</span>
+          <input type="text" id="searchInputResults" class="search-input" placeholder="search the web..." autocomplete="off">
+          <button type="submit" class="search-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+          </button>
+        </div>
+        <div class="suggestions" id="suggestionsResults"></div>
+      </form>
+
+      <!-- Results filters row -->
+      <div class="results-filters">
+        <div class="category-tabs results-categories" id="resultsCategoryTabs">
+          <button class="category-tab active" data-category="general">Web</button>
+          <button class="category-tab" data-category="images">Images</button>
+          <button class="category-tab" data-category="videos">Videos</button>
+          <button class="category-tab" data-category="news">News</button>
+        </div>
+        <select class="date-filter small" id="dateFilterResults">
+          <option value="">Any time</option>
+          <option value="day">Past 24h</option>
+          <option value="week">Past week</option>
+          <option value="month">Past month</option>
+          <option value="year">Past year</option>
+        </select>
+      </div>
+
+      <!-- Search stats -->
+      <div class="search-stats" id="searchStats"></div>
+
+      <div class="results-info" id="resultsInfo"></div>
+      <div class="results" id="results"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+
+    <footer class="footer">
+      <span>powered by curiosity</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
